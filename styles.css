@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  --bg: #11151b;
+  --surface: #1a2029;
+  --gold: #d4a84e;
+  --text: #e8e9ed;
+  --muted: #b4bac5;
+  --border: #414a59;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.7 system-ui, sans-serif;
+}
+
+a { color: var(--gold); text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:hover { color: #f5d894; }
+:focus-visible { outline: 2px solid #f5d894; outline-offset: 4px; }
+
+.shell { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.skip {
+  position: absolute;
+  z-index: 1;
+  inset: .5rem auto auto 1rem;
+  padding: .5rem 1rem;
+  background: var(--surface);
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+.site-header { border-bottom: 1px solid var(--border); }
+.site-nav, .site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  padding-block: 1rem;
+}
+
+.brand { font-weight: 750; text-decoration: none; }
+.brand:hover { text-decoration: underline; }
+.nav-links, .contact { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+.landing, .document { padding-block: clamp(2.5rem, 8vw, 6rem); }
+.landing { max-width: 56rem; }
+.document { max-width: 72ch; }
+h1, h2 { line-height: 1.18; overflow-wrap: anywhere; }
+h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 1.25rem + 4vw, 4rem); }
+h1 span { display: block; color: var(--gold); font-size: .56em; margin-top: .35em; }
+h2 { font-size: clamp(1.25rem, 1.1rem + .7vw, 1.6rem); margin: 0 0 .65rem; }
+p { margin: 0 0 1rem; }
+.lead { max-width: 54ch; color: var(--muted); }
+.meta, .site-footer { color: var(--muted); font-size: .9375rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-block: 2rem; }
+.card {
+  padding: clamp(1rem, 4vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold);
+  border-radius: .4rem;
+}
+.card ul { list-style: none; margin: 0; padding: 0; }
+.card a { display: inline-block; padding-block: .3rem; }
+
+.document-header, .document section { padding-bottom: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1.8rem; }
+.document section:last-child { border-bottom: 0; margin-bottom: 0; }
+.document h2 { color: var(--gold); }
+.site-footer { border-top: 1px solid var(--border); }
